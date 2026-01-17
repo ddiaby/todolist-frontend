@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Accueil - Todo List</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>Bienvenue sur Todo List</h1>
+
+  <form id="form-prenom">
+    <label for="prenom">Entrez votre prénom :</label>
+    <input type="text" id="prenom" required>
+    <button type="submit">Voir la liste des tâches</button>
+    <p id="error" style="color:red;"></p>
+  </form>
+
+  <script>
+    const form = document.getElementById("form-prenom");
+    const input = document.getElementById("prenom");
+    const error = document.getElementById("error");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const prenomValue = input.value.trim();
+      if (!prenomValue) {
+        error.textContent = "Veuillez saisir votre prénom !";
+        return;
+      }
+      localStorage.setItem("prenom", prenomValue);
+      window.location.href = "tasks.html";
+    });
+  </script>
+</body>
+</html>
