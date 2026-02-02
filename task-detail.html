@@ -6,25 +6,86 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav>
-    <a href="index.html">Accueil</a> |
-    <a href="tasks.html">Liste des tâches</a> |
-    <a href="stats.html">Statistiques</a>
-  </nav>
-  <hr>
 
+<nav>
+  <a href="index.html">Accueil</a>
+  <a href="tasks.html">Liste des tâches</a>
+  <a href="stats.html">Statistiques</a>
+</nav>
+
+<div class="container">
   <h1>Détail de la tâche</h1>
 
-  <p id="task-text"></p>
-  <p id="task-status"></p>
+  <div class="task-card">
+    <div class="task-header">
+      <div id="task-text" class="task-text"></div>
+      <span id="task-status" class="badge"></span>
+    </div>
 
-  <button id="btn-finish">Marquer comme terminée</button>
-  <button id="btn-reopen">Réouvrir</button>
-  <button id="btn-delete">Supprimer</button>
+    <div class="task-buttons">
+      <button class="btn btn-green" id="btn-done">Terminée</button>
+      <button class="btn btn-orange" id="btn-todo">À faire</button>
+      <button class="btn btn-red" id="btn-delete">Supprimer</button>
+    </div>
 
-  <br><br>
-  <a href="tasks.html">← Retour à la liste</a>
+    <a href="tasks.html" class="back-link">← Retour</a>
+  </div>
+</div>
 
-  <script src="js/task-detail.js"></script>
+<script>
+const id = parseInt(new URLSearchParams(window.location.search).get("id"));
+let task;
+
+async function loadTask() {
+  const res = await fetch("http://localhost:3000/todos/" + id);
+  task = await res.json();
+
+  if (!task) {
+    alert("Tâche introuvable");
+    window.location.href = "tasks.html";
+    return;
+  }
+
+  render();
+}
+
+function render() {
+  document.getElementById("task-text").textContent = task.text;
+  const badge = document.getElementById("task-status");
+
+  if (task.is_complete) {
+    badge.textContent = "Terminée";
+    badge.className = "badge badge-done";
+  } else {
+    badge.textContent = "À faire";
+    badge.className = "badge badge-todo";
+  }
+}
+
+async function patchStatus(status) {
+  await fetch("http://localhost:3000/todos/" + id, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ is_complete: status })
+  });
+  window.location.href = "tasks.html";
+}
+
+document.getElementById("btn-done").onclick = () => patchStatus(true);
+document.getElementById("btn-todo").onclick = () => patchStatus(false);
+
+document.getElementById("btn-delete").onclick = async () => {
+  if (!confirm("Voulez-vous vraiment supprimer cette tâche ?")) return;
+
+  await fetch("http://localhost:3000/todos/" + id, {
+    method: "DELETE"
+  });
+
+  window.location.href = "tasks.html";
+};
+
+loadTask();
+</script>
+
 </body>
 </html>

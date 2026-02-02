@@ -6,27 +6,30 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Bienvenue sur Todo List</h1>
+  <div class="container">
+    <h1>Bienvenue sur Todo List</h1>
 
-  <form id="form-prenom">
-    <label for="prenom">Entrez votre prénom :</label>
-    <input type="text" id="prenom" required>
-    <button type="submit">Voir la liste des tâches</button>
-    <p id="error" style="color:red;"></p>
-  </form>
+    <form id="form-prenom">
+      <label for="prenom">Entrez votre prénom :</label>
+      <input type="text" id="prenom" placeholder="Ex : Justine">
+      <button type="submit">Voir la liste des tâches</button>
+    </form>
+  </div>
 
   <script>
     const form = document.getElementById("form-prenom");
     const input = document.getElementById("prenom");
-    const error = document.getElementById("error");
 
     form.addEventListener("submit", function(e) {
       e.preventDefault();
+
       const prenomValue = input.value.trim();
+
       if (!prenomValue) {
-        error.textContent = "Veuillez saisir votre prénom !";
+        alert("Veuillez entrer votre prénom !");
         return;
       }
+
       localStorage.setItem("prenom", prenomValue);
       window.location.href = "tasks.html";
     });

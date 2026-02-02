@@ -1,13 +1,11 @@
-// Récupérer le prénom
-const prenom = localStorage.getItem("prenom");
 const welcome = document.getElementById("welcome");
+const prenom = localStorage.getItem("prenom");
 if (prenom) {
   welcome.textContent = "Bonjour " + prenom + " 👋";
 }
 
-// Récupérer les tâches depuis l'API
 fetch("http://localhost:3000/todos")
-  .then(res => res.json())
+  .then(response => response.json())
   .then(data => {
     const tasks = data[0].todolist;
     const taskList = document.getElementById("task-list");
@@ -15,7 +13,11 @@ fetch("http://localhost:3000/todos")
 
     tasks.forEach(task => {
       const li = document.createElement("li");
-      li.textContent = task.text + " ";
+      li.className = task.done ? "done" : "todo";
+
+      const taskText = document.createElement("span");
+      taskText.textContent = task.text;
+      li.appendChild(taskText);
 
       const button = document.createElement("button");
       button.textContent = "Détails";
@@ -27,4 +29,4 @@ fetch("http://localhost:3000/todos")
       taskList.appendChild(li);
     });
   })
-  .catch(err => console.error("Erreur :", err));
+  .catch(error => console.error(error));

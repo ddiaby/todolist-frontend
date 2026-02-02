@@ -1,0 +1,92 @@
+{
+  "todos": [
+    {
+      "id": "2",
+      "text": "Watch Pluralsight course on Docker",
+      "created_at": "Tue Mar 02 07:01:55 +0000 2015",
+      "Tags": [
+        "Devops",
+        "Docker"
+      ],
+      "is_complete": false
+    },
+    {
+      "id": "3",
+      "text": "Complete presentation prep for Aurelia presentation",
+      "created_at": "Wed Mar 05 10:01:55 +0000 2015",
+      "Tags": [
+        "Presentation",
+        "Aureia"
+      ],
+      "is_complete": false
+    },
+    {
+      "id": "4",
+      "text": "Instrument creation of development environment with Puppet",
+      "created_at": "Fri June 30 13:00:00 +0000 2015",
+      "Tags": [
+        "Devops",
+        "Puppet"
+      ],
+      "is_complete": true
+    },
+    {
+      "id": "5",
+      "text": "Transition code base to ES6",
+      "created_at": "Mon Aug 01 10:00:00 +0000 2015",
+      "Tags": [
+        "ES6",
+        "Web Development"
+      ],
+      "is_complete": true
+    },
+    {
+      "id": "6",
+      "text": "Daploy website",
+      "created_at": "Mon Aug 01 10:00:00 +0000 2015",
+      "Tags": [
+        "ES6",
+        "Web Development"
+      ],
+      "is_complete": true
+    },
+    {
+      "id": "7",
+      "text": "Make all testing",
+      "created_at": "Mon Aug 01 10:00:00 +0000 2015",
+      "Tags": [
+        "ES6",
+        "Web Development"
+      ],
+      "is_complete": false
+    },
+    {
+      "id": "8",
+      "text": "Send messages to run Team",
+      "created_at": "Mon Aug 01 10:00:00 +0000 2015",
+      "Tags": [
+        "ES6",
+        "Web Development"
+      ],
+      "is_complete": false
+    },
+    {
+      "id": "10",
+      "text": "The inventory module is now complete.",
+      "created_at": "2026-01-30T09:22:41.375Z",
+      "is_complete": false
+    },
+    {
+      "id": "5827",
+      "text": "Check for error 303 on the financial module",
+      "is_complete": false,
+      "created_at": "2026-02-02T11:37:20.686Z"
+    },
+    {
+      "id": "1054",
+      "text": "Place the supply order",
+      "is_complete": false,
+      "created_at": "2026-02-02T11:39:23.782Z"
+    }
+  ]
+}

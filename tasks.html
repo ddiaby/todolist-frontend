@@ -6,18 +6,103 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav>
-    <a href="index.html">Accueil</a> |
-    <a href="tasks.html">Liste des tâches</a> |
-    <a href="stats.html">Statistiques</a>
-  </nav>
-  <hr>
 
+<nav>
+  <a href="index.html">Accueil</a>
+  <a href="tasks.html">Liste des tâches</a>
+  <a href="stats.html">Statistiques</a>
+</nav>
+
+<div class="container">
   <h1>Mes tâches</h1>
   <p id="welcome"></p>
 
-  <ul id="task-list"></ul>
+  <div class="add-task">
+    <input type="text" id="new-task-input" placeholder="Ajouter une nouvelle tâche...">
+    <button id="add-task-btn">➕ Ajouter</button>
+  </div>
 
-  <script src="js/tasks.js"></script>
+  <p id="message-success" class="message-success"></p>
+  <p id="message-error" style="color:red;font-weight:bold;"></p>
+
+  <ul id="task-list"></ul>
+</div>
+
+<script>
+const welcome = document.getElementById("welcome");
+const prenom = localStorage.getItem("prenom");
+welcome.textContent = prenom ? "Bonjour " + prenom + " 👋" : "Bonjour 👋";
+
+const taskList = document.getElementById("task-list");
+const successMsg = document.getElementById("message-success");
+const errorMsg = document.getElementById("message-error");
+
+async function loadTasks() {
+  const res = await fetch("http://localhost:3000/todos");
+  const tasks = await res.json();
+
+  taskList.innerHTML = "";
+
+  if (tasks.length === 0) {
+    taskList.innerHTML = "<li>Aucune tâche disponible</li>";
+    return;
+  }
+
+  tasks.forEach(task => {
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.textContent = task.text;
+    span.className = task.is_complete ? "status-done" : "status-todo";
+
+    const btn = document.createElement("button");
+    btn.textContent = "Détails";
+    btn.onclick = () => {
+      window.location.href = "task-detail.html?id=" + task.id;
+    };
+
+    li.appendChild(span);
+    li.appendChild(btn);
+    taskList.appendChild(li);
+  });
+}
+
+document.getElementById("add-task-btn").onclick = async () => {
+  const input = document.getElementById("new-task-input");
+  const text = input.value.trim();
+  if (!text) {
+    errorMsg.textContent = "Veuillez écrire une tâche.";
+    return;
+  }
+  errorMsg.textContent = "";
+
+  const res = await fetch("http://localhost:3000/todos");
+  const tasks = await res.json();
+
+  const newId = tasks.length ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
+
+  tasks.push({
+    id: newId,
+    text: text,
+    is_complete: false,
+    created_at: new Date().toISOString()
+  });
+
+  await fetch("http://localhost:3000/todos", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(tasks)
+  });
+
+  input.value = "";
+  successMsg.textContent = "Tâche ajoutée ✅";
+  setTimeout(() => successMsg.textContent = "", 2000);
+
+  loadTasks();
+};
+
+loadTasks();
+</script>
+
 </body>
 </html>

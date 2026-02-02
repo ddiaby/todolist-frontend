@@ -1,60 +1,36 @@
-const params = new URLSearchParams(window.location.search);
-const taskId = params.get("id"); // string
-
-const taskText = document.getElementById("task-text");
-const taskStatus = document.getElementById("task-status");
-const btnFinish = document.getElementById("btn-finish");
-const btnReopen = document.getElementById("btn-reopen");
-const btnDelete = document.getElementById("btn-delete");
+const urlParams = new URLSearchParams(window.location.search);
+const taskId = urlParams.get("id");
 
 fetch("http://localhost:3000/todos")
   .then(res => res.json())
   .then(data => {
     const tasks = data[0].todolist;
+    const task = tasks.find(t => t.id == taskId);
 
-    const task = tasks.find(t => t.id.toString() === taskId);
+    if (!task) return;
 
-    if (!task) {
-      taskText.textContent = "Tâche introuvable";
-      taskStatus.textContent = "";
-      btnFinish.style.display = "none";
-      btnReopen.style.display = "none";
-      btnDelete.style.display = "none";
-      return;
-    }
+    const taskText = document.getElementById("task-text");
+    const taskStatus = document.getElementById("task-status");
 
-    taskText.textContent = "Tâche : " + task.text;
-    taskStatus.textContent = "Statut : " + (task.is_complete ? "Terminée" : "À faire");
+    taskText.textContent = task.text;
+    updateStatus(taskStatus, task.done);
 
-    if (task.is_complete) {
-      btnFinish.style.display = "none";
-      btnReopen.style.display = "inline";
-    } else {
-      btnFinish.style.display = "inline";
-      btnReopen.style.display = "none";
-    }
-
-    btnFinish.addEventListener("click", () => {
-      task.is_complete = true;
-      taskStatus.textContent = "Statut : Terminée";
-      btnFinish.style.display = "none";
-      btnReopen.style.display = "inline";
+    document.getElementById("btn-finish").addEventListener("click", () => {
+      task.done = true;
+      updateStatus(taskStatus, true);
     });
 
-    btnReopen.addEventListener("click", () => {
-      task.is_complete = false;
-      taskStatus.textContent = "Statut : À faire";
-      btnFinish.style.display = "inline";
-      btnReopen.style.display = "none";
+    document.getElementById("btn-reopen").addEventListener("click", () => {
+      task.done = false;
+      updateStatus(taskStatus, false);
     });
 
-    btnDelete.addEventListener("click", () => {
-      taskText.textContent = "Tâche supprimée";
-      taskStatus.textContent = "";
-      btnFinish.style.display = "none";
-      btnReopen.style.display = "none";
-      btnDelete.style.display = "none";
+    document.getElementById("btn-delete").addEventListener("click", () => {
+      alert("Tâche supprimée !");
     });
+  });
 
-  })
-  .catch(err => console.error("Erreur :", err));
+function updateStatus(el, done) {
+  el.textContent = "Statut : " + (done ? "Terminée ✅" : "À faire ⏳");
+  el.style.color = done ? "green" : "orange";
+}
