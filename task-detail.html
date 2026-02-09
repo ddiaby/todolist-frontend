@@ -32,60 +32,7 @@
   </div>
 </div>
 
-<script>
-const id = parseInt(new URLSearchParams(window.location.search).get("id"));
-let task;
-
-async function loadTask() {
-  const res = await fetch("http://localhost:3000/todos/" + id);
-  task = await res.json();
-
-  if (!task) {
-    alert("Tâche introuvable");
-    window.location.href = "tasks.html";
-    return;
-  }
-
-  render();
-}
-
-function render() {
-  document.getElementById("task-text").textContent = task.text;
-  const badge = document.getElementById("task-status");
-
-  if (task.is_complete) {
-    badge.textContent = "Terminée";
-    badge.className = "badge badge-done";
-  } else {
-    badge.textContent = "À faire";
-    badge.className = "badge badge-todo";
-  }
-}
-
-async function patchStatus(status) {
-  await fetch("http://localhost:3000/todos/" + id, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ is_complete: status })
-  });
-  window.location.href = "tasks.html";
-}
-
-document.getElementById("btn-done").onclick = () => patchStatus(true);
-document.getElementById("btn-todo").onclick = () => patchStatus(false);
-
-document.getElementById("btn-delete").onclick = async () => {
-  if (!confirm("Voulez-vous vraiment supprimer cette tâche ?")) return;
-
-  await fetch("http://localhost:3000/todos/" + id, {
-    method: "DELETE"
-  });
-
-  window.location.href = "tasks.html";
-};
-
-loadTask();
-</script>
+<script src="js/task-detail.js"></script>
 
 </body>
 </html>

@@ -1,36 +1,67 @@
 const urlParams = new URLSearchParams(window.location.search);
 const taskId = urlParams.get("id");
 
-fetch("http://localhost:3000/todos")
-  .then(res => res.json())
-  .then(data => {
-    const tasks = data[0].todolist;
-    const task = tasks.find(t => t.id == taskId);
+async function loadTask() {
+  const res = await fetch("http://localhost:3000/todos");
+  const data = await res.json();
+  const tasks = data[0]?.todolist || data;
 
-    if (!task) return;
+  const task = tasks.find(t => t.id == taskId);
 
-    const taskText = document.getElementById("task-text");
-    const taskStatus = document.getElementById("task-status");
+  if (!task) {
+    alert("Tâche introuvable");
+    window.location.href = "tasks.html";
+    return;
+  }
 
-    taskText.textContent = task.text;
-    updateStatus(taskStatus, task.done);
+  document.getElementById("task-text").textContent = task.text;
+  updateStatus(task.is_complete);
 
-    document.getElementById("btn-finish").addEventListener("click", () => {
-      task.done = true;
-      updateStatus(taskStatus, true);
-    });
+  document.getElementById("btn-done").onclick = () => patchStatus(true);
+  document.getElementById("btn-todo").onclick = () => patchStatus(false);
+  document.getElementById("btn-delete").onclick = () => deleteTask();
+}
 
-    document.getElementById("btn-reopen").addEventListener("click", () => {
-      task.done = false;
-      updateStatus(taskStatus, false);
-    });
+function updateStatus(done) {
+  const badge = document.getElementById("task-status");
+  if (done) {
+    badge.textContent = "Terminée";
+    badge.className = "badge badge-done";
+  } else {
+    badge.textContent = "À faire";
+    badge.className = "badge badge-todo";
+  }
+}
 
-    document.getElementById("btn-delete").addEventListener("click", () => {
-      alert("Tâche supprimée !");
-    });
+async function patchStatus(status) {
+  // ⚠️ On modifie via PUT /todos/:id
+  const res = await fetch(`http://localhost:3000/todos/${taskId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ is_complete: status })
   });
 
-function updateStatus(el, done) {
-  el.textContent = "Statut : " + (done ? "Terminée ✅" : "À faire ⏳");
-  el.style.color = done ? "green" : "orange";
+  if (!res.ok) {
+    alert("Erreur lors de la mise à jour.");
+    return;
+  }
+
+  window.location.href = "tasks.html";
 }
+
+async function deleteTask() {
+  if (!confirm("Voulez-vous vraiment supprimer cette tâche ?")) return;
+
+  const res = await fetch(`http://localhost:3000/todos/${taskId}`, {
+    method: "DELETE"
+  });
+
+  if (!res.ok) {
+    alert("Erreur lors de la suppression.");
+    return;
+  }
+
+  window.location.href = "tasks.html";
+}
+
+loadTask();
