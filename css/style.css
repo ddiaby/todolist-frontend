@@ -614,3 +614,23 @@ canvas {
     align-items: center;
   }
 }
+
+/* =======================
+   PAGE ACCUEIL - IMAGE DE FOND
+======================= */
+
+body.home {
+  background-image: url("images/laptop-post-it-notes-light-blue-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 10vh;
+}
+
+/* Fond légèrement blanc pour garder la lisibilité */
+body.home .container {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px;
+  border-radius: 16px;
+}
+
